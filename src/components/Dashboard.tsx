@@ -78,7 +78,9 @@ export function Dashboard({ stats: s, years, year, onYear, onWrapped, onReset, s
         </section>
       </div>
 
-      <footer className="foot">Your data never leaves this browser tab.</footer>
+      <footer className="foot">
+        Your data never leaves this browser tab. Not affiliated with Apple.
+      </footer>
     </main>
   )
 }

@@ -1,6 +1,7 @@
 import { useMemo, useState } from 'react'
 import { Dashboard } from './components/Dashboard'
 import { Landing } from './components/Landing'
+import { Wrapped } from './components/Wrapped'
 import { loadFiles } from './lib/load'
 import { parseCsv } from './lib/parse'
 import { generateSampleCsv } from './lib/sample'
@@ -13,6 +14,7 @@ export default function App() {
   const [year, setYear] = useState<number | 'all'>('all')
   const [busy, setBusy] = useState(false)
   const [error, setError] = useState<string | null>(null)
+  const [showWrapped, setShowWrapped] = useState(false)
 
   const years = useMemo(() => (plays ? yearsIn(plays) : []), [plays])
   const stats = useMemo(() => (plays ? computeStats(filterYear(plays, year)) : null), [plays, year])
@@ -52,14 +54,17 @@ export default function App() {
   if (!plays || !stats) return <Landing onFiles={handleFiles} onSample={handleSample} busy={busy} error={error} />
 
   return (
-    <Dashboard
+    <>
+      <Dashboard
       stats={stats}
       years={years}
       year={year}
       onYear={setYear}
-      onWrapped={() => {}}
+      onWrapped={() => setShowWrapped(true)}
       onReset={() => setPlays(null)}
       sourceLabel={source}
-    />
+      />
+      {showWrapped && <Wrapped stats={stats} label={year === 'all' ? 'All Time' : String(year)} onClose={() => setShowWrapped(false)} />}
+    </>
   )
 }
