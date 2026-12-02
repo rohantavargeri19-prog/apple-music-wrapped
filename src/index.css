@@ -127,6 +127,7 @@ button:disabled { opacity: 0.5; cursor: default; }
 .w-summary { background: linear-gradient(160deg, #fa2d55, #7b1fa2 70%, #2a0a3d); padding: 1.5rem 1.4rem; color: #fff; display: flex; flex-direction: column; gap: 1.1rem; }
 .w-summary .w-kicker { font-size: 1.25rem; font-weight: 800; letter-spacing: -0.02em; }
 .w-cols { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; }
+.w-cols > div { min-width: 0; }
 .w-cols h3 { margin: 0 0 0.35rem; font-size: 0.78rem; text-transform: uppercase; letter-spacing: 0.06em; opacity: 0.8; }
 .w-cols ol { list-style: none; margin: 0; padding: 0; font-weight: 600; font-size: 0.95rem; }
 .w-cols li b { opacity: 0.6; display: inline-block; width: 1.1rem; }
